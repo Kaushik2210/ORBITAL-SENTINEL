@@ -13,7 +13,7 @@ authors = [{ name = "Kaushik" }]
 keywords = ["spacecraft", "anomaly-detection", "cybersecurity", "telemetry", "ccsds"]
 dependencies = [
   "aiosqlite>=0.22.1",
-  "alembic>=1.20.0",
+  "alembic>=1.20.1",
   "asyncpg>=0.31.0",
   "fastapi>=0.141.1",
   "httpx>=0.28.1",
