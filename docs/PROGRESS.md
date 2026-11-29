@@ -2,8 +2,9 @@
 
 Newest entry last. Each phase ends with tests green, lint/typecheck clean, a commit, and an entry here.
 
-**Resume pointer:** all 12 phases of the original brief are done and the platform is **live**:
-<https://web-production-ddd02.up.railway.app>. See "What's left" at the bottom of this file for the honest
+**Resume pointer:** all 12 phases of the original brief are done and the platform was deployed on Railway but the
+hosted demo is **offline** as of 2026-11-29 (both services return "Application not found"; the cause is not
+known and needs the Railway dashboard). See "What's left" at the bottom of this file for the honest
 remaining polish.
 
 ## Phase roadmap

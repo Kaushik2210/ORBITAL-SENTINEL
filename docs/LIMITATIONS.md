@@ -81,6 +81,10 @@ component that is visibly not built.
 
 ## Verification gaps
 
+- **The hosted demo is offline** (verified 2026-11-29: Railway returns `404 Application not found` for the web and API
+  domains). Everything described as "live" in older notes was true when written and is not true now. Nothing
+  alerts on this; a scheduled smoke check is not built.
+
 - `docker compose up --build` itself is only run by CI — never on the development machine, which has no
   Docker installed. The same two Dockerfiles are what runs the live deployment, though (Railway, not compose).
 - TimescaleDB behavior (hypertables, compression, retention) is verified only in the GitHub Actions `postgres`

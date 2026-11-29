@@ -6,11 +6,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![Status: demo-ready](https://img.shields.io/badge/status-demo--ready-brightgreen)
-[![Live demo](https://img.shields.io/badge/demo-live-blueviolet)](https://web-production-ddd02.up.railway.app)
+![Hosted demo: offline](https://img.shields.io/badge/hosted%20demo-offline-lightgrey)
 
-**[Try the live demo →](https://web-production-ddd02.up.railway.app)** — read-only browsing needs no account
-(demo mode); API at <https://api-production-b3be.up.railway.app>. Single free-tier instance, not a production
-SLA — see "Live deployment" below.
+**The hosted demo is currently offline** (checked 2026-11-29: Railway answers "Application not found" for both
+services). Run it yourself with `python scripts/tasks.py demo` (Docker) — see "Live deployment" below for how it
+was hosted.
 
 Orbital Sentinel treats a spacecraft as a distributed system. It ingests a telemetry stream, runs a layered
 detection engine, and decides which of five things is going on: a **mechanical failure**, an **environmental
@@ -150,8 +150,8 @@ docker compose up --build   # http://localhost:3000, API at http://localhost:800
 
 ## Live deployment
 
-<https://web-production-ddd02.up.railway.app> runs the same images as `docker compose`, on
-[Railway](https://railway.com): Postgres (plain, not TimescaleDB — Railway's managed Postgres image doesn't
+The platform was hosted (and **is currently offline** — see the note at the top) with the same images as
+`docker compose`, on [Railway](https://railway.com): Postgres (plain, not TimescaleDB — Railway's managed Postgres image doesn't
 ship the extension; the migration detects that and falls back to ordinary tables, per ADR 0007), the API, and
 the frontend, wired up by [`.railway/railway.ts`](.railway/railway.ts) (Railway's infrastructure-as-code).
 Read this as a **demo**, not a production deployment: a single instance on a free/trial plan, no custom
