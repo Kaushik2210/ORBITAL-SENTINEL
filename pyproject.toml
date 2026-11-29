@@ -47,7 +47,7 @@ dev = [
   "ruff>=0.6",
   "mypy>=1.11",
   "types-PyYAML",
-  "pre-commit>=3.8",
+  "pre-commit>=4.7.0",
   "scipy-stubs>=1.18.1.1",
   "psycopg[binary]>=3.3.6",
 ]
