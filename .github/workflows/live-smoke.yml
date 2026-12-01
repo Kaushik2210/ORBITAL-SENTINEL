@@ -1,0 +1,29 @@
+name: Live smoke
+
+# Checks the hosted demo from the outside, since nothing else notices when the platform's hosting goes away.
+# Read-only: it only issues GETs and never signs in. The URLs are repository variables so a redeploy under
+# new domains is a settings change, not a code change; the defaults are the original Railway domains.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Hosted demo responds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      WEB_URL: ${{ vars.DEMO_WEB_URL || 'https://web-production-ddd02.up.railway.app' }}
+      API_URL: ${{ vars.DEMO_API_URL || 'https://api-production-b3be.up.railway.app' }}
+    steps:
+      - name: API health
+        run: curl -sf --retry 3 --retry-delay 10 --max-time 30 "$API_URL/api/v1/health" | grep -q '"status":"ok"'
+      - name: API serves data (demo mode, anonymous read)
+        run: curl -sf --max-time 30 "$API_URL/api/v1/channels" | grep -q '"id"'
+      - name: Frontend login page renders
+        run: curl -sf --retry 3 --retry-delay 10 --max-time 30 "$WEB_URL/login" | grep -qi "sign in"
